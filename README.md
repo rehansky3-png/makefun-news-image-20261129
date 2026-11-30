@@ -13,13 +13,13 @@ See the bounty: https://make.fun/bounty/news-image-20261129
 
 - **Masthead** — "Sunday 29 November 2026" with the day's three big
   threads: Spain's snap election, Pakistan sending troops to Saudi
-  Arabia, and the COP31 climate talks failing on fossil-fuel language.
+  Arabia, and Myanmar jets bombing a wedding, killing 21.
 - **3 illustrated lead panels** — the Spanish ballot box, the desert
-  convoy to Saudi Arabia, and the factory smokestacks of COP31.
+  convoy to Saudi Arabia, and the Myanmar pagoda at dusk.
 - **The day in figures** — the 5.0 California quake; 10 killed and 110
-  wounded in the Afghanistan school blast; 7 US bank failures in 2026;
-  Buffett's $11.4bn transfer; 1,000,000 SpaceX satellites approved;
-  Brent at $95.44 a barrel.
+  wounded in the Afghanistan school blast; 21 killed at the Myanmar
+  wedding; 34 dead in the Ecuador El Niño floods; Buffett's $11.4bn
+  transfer; 1,000,000 SpaceX satellites approved.
 - **World map** — 10 pins, from Madrid and Kyiv to Riyadh, Kabul and
   California.
 - **More from around the world** — 27 more stories, from the Starlink

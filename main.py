@@ -152,6 +152,36 @@ def draw_cop31(draw, x, y, w, h):
     draw.line([(x + w - 12, y + 12), (x + w - 34, y + 34)], fill=RED, width=4)
 
 
+def draw_myanmar(draw, x, y, w, h):
+    """Dusk sky, pagoda silhouette and an explosion burst."""
+    vband(draw, (x, y, x + w, y + h), (26, 28, 52), (150, 72, 34))
+    # explosion burst, upper right
+    cx, cy = x + 228, y + 48
+    for r, col in ((40, (226, 96, 32)), (28, (246, 158, 52)),
+                   (16, (255, 214, 110))):
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+    # burst rays
+    for dx, dy in ((-46, -14), (-40, 22), (44, -20), (48, 16), (6, -46),
+                   (-4, 46)):
+        draw.line([(cx, cy), (cx + dx, cy + dy)], fill=(255, 200, 90), width=3)
+    # smoke puffs
+    for sx, sy, sr in ((x + 196, y + 30, 12), (x + 258, y + 26, 14),
+                       (x + 268, y + 62, 11)):
+        draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(96, 92, 104))
+    # ground
+    draw.rectangle([x, y + h - 12, x + w, y + h], fill=(10, 12, 20))
+    # pagoda silhouette, lower left
+    px = x + 74
+    draw.polygon([(px - 44, y + h), (px + 44, y + h), (px + 34, y + 106),
+                  (px - 34, y + 106)], fill=(14, 16, 26))
+    draw.polygon([(px - 34, y + 106), (px + 34, y + 106), (px + 26, y + 92),
+                  (px - 26, y + 92)], fill=(14, 16, 26))
+    draw.polygon([(px - 26, y + 92), (px + 26, y + 92), (px + 18, y + 80),
+                  (px - 18, y + 80)], fill=(14, 16, 26))
+    draw.rectangle([px - 2, y + 56, px + 2, y + 80], fill=(14, 16, 26))
+    draw.ellipse([px - 5, y + 50, px + 5, y + 60], fill=(242, 183, 5))
+
+
 LEADS = [
     ("SPAIN VOTES IN SNAP ELECTION",
      "Sánchez and Feijóo urge high turnout; polls hint at a sharp shift to the right.",
@@ -159,9 +189,9 @@ LEADS = [
     ("PAKISTAN SENDS TROOPS TO SAUDI ARABIA",
      "Bolstering Saudi defences as Houthis threaten ports, power plants and airlines.",
      draw_pakistan, GREEN),
-    ("COP31 FAILS ON FOSSIL-FUEL LANGUAGE",
-     "Climate talks end with no agreement on fossil-fuel wording.",
-     draw_cop31, TEAL),
+    ("MYANMAR JETS BOMB WEDDING, 21 KILLED",
+     "Moe Bye venue bombed; 21 dead, 5 children. A second bomb fell on rescuers.",
+     draw_myanmar, RED),
 ]
 
 
@@ -195,10 +225,10 @@ def leads(img, draw):
 FIGURES = [
     ("5.0", "California quake magnitude"),
     ("10 / 110", "killed / wounded, Afghan school blast"),
-    ("7", "US bank failures in 2026"),
+    ("21", "killed at Myanmar wedding"),
     ("$11.4bn", "Buffett Berkshire transfer"),
     ("1,000,000", "SpaceX satellites approved"),
-    ("$95.44", "Brent per barrel, +3% on week"),
+    ("34", "dead in Ecuador El Niño floods"),
 ]
 
 
@@ -328,7 +358,9 @@ def world_map(img, draw):
 
 
 GRID = [
+    ("El Niño floods kill 34 in Ecuador, 47,000 affected", ORANGE),
     ("Afghanistan school blast kills 10, wounds 110", RED),
+    ("Myanmar jets bomb Mrauk-U market, 9 killed", RED),
     ("10 killed across Ukraine in near-record drone night", BLUE),
     ("Iran used Starlink in attacks on the US — WaPo", TEAL),
     ("Magnitude 5.0 earthquake hits California", ORANGE),
@@ -339,14 +371,12 @@ GRID = [
     ("Buffett transfers $11.4bn of Berkshire stock", GREEN),
     ("S&P cuts France outlook to negative, keeps A+", GOLD),
     ("Spain beats Great Britain 2-0, Davis Cup final", GREEN),
-    ("Ipswich 2-2 Aston Villa at Portman Road", BLUE),
     ("US disables vessel Pacific Archer in Gulf of Oman", RED),
     ("Hackers breach US Air Force Cloud One platform", ORANGE),
     ("Russia hands over nuclear submarine Perm", BLUE),
     ("Karachi survivor pulled alive after 54 hours", GREEN),
     ("S&P 500 +1.6%, Nasdaq +2.3% in Black Friday rally", GOLD),
     ("Brazil: Lula taps Trabuco as finance minister", GREEN),
-    ("Pakistan cuts petrol Re1, diesel Rs2 a litre", ORANGE),
     ("Ukraine hits Efremov rubber plant in Tula", RED),
     ("North Korea halts missile deliveries to Russia", BLUE),
     ("Son of Hamas chief survives Gaza City airstrike", RED),
